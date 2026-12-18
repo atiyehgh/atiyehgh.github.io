@@ -1,0 +1,61 @@
+/* Besaz Store case study styles. Palette matched to the portfolio: deep teal, warm cream, muted gold. */
+.besaz-case-section{direction:rtl;padding:clamp(42px,7vw,92px) 0;color:#f8f1e6}
+.besaz-case-section .container{width:min(1120px,92%);margin-inline:auto}
+.besaz-case-card{background:linear-gradient(145deg,#0f4c5c,#092f38);border:1px solid rgba(201,162,122,.35);border-radius:26px;padding:clamp(24px,4.5vw,54px);box-shadow:0 24px 60px rgba(8,38,44,.12)}
+.besaz-eyebrow{display:block;color:#c9a27a;font-size:11px;letter-spacing:2px;font-weight:700;margin-bottom:12px;direction:ltr;text-align:right}
+.besaz-intro-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,5vw,60px);align-items:start}
+.besaz-title{font-size:clamp(34px,5vw,58px);letter-spacing:1.5px;line-height:1;margin:8px 0 18px;color:#fffaf2}
+.besaz-role{font-size:clamp(18px,2.4vw,25px);font-weight:600;line-height:1.8;margin:0;color:#f8f1e6}
+.besaz-date{color:#c9a27a;font-size:14px;margin:6px 0 0}
+.besaz-project-summary{background:rgba(255,251,245,.07);border:1px solid rgba(255,251,245,.12);border-radius:18px;padding:22px 24px}
+.besaz-label{color:#c9a27a;font-weight:700;font-size:13px}
+.besaz-project-summary p{line-height:2;font-size:15px;margin:10px 0 0;color:#f6eee2}
+.besaz-responsibilities{border-top:1px solid rgba(255,251,245,.18);margin-top:32px;padding-top:24px}
+.besaz-responsibilities ul{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+.besaz-responsibilities li{position:relative;padding-right:20px;line-height:1.9;color:#f6eee2;font-size:14px}
+.besaz-responsibilities li:before{content:"";position:absolute;right:0;top:.82em;width:6px;height:6px;border-radius:50%;background:#c9a27a}
+.besaz-media-block{margin-top:clamp(42px,6vw,72px)}
+.besaz-section-heading{margin-bottom:24px}
+.besaz-section-heading h3{font-size:clamp(22px,3vw,32px);color:var(--text,#0f4c5c);margin:0 0 10px;line-height:1.6}
+.besaz-section-heading p{color:var(--muted,#6c7779);font-size:14px;line-height:1.9;margin:0;max-width:760px}
+.besaz-story-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.besaz-media-card{background:var(--card,#fffbf5);border:1px solid rgba(15,76,92,.12);border-radius:20px;padding:20px;box-shadow:0 12px 34px rgba(15,76,92,.06);color:var(--text,#0f4c5c);min-width:0}
+.besaz-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.besaz-card-top h4{font-size:16px;line-height:1.7;margin:0;font-weight:700}
+.besaz-number{font-size:11px;color:#a78360;letter-spacing:1px;white-space:nowrap;direction:ltr}
+.besaz-media-note{font-size:12px;color:#7a8587;margin:6px 0 0;line-height:1.7}
+.besaz-story-thumbs{display:flex;gap:9px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:thin}
+.besaz-story-thumbs img,.besaz-story-thumbs .besaz-empty{width:82px;aspect-ratio:9/16;flex:0 0 auto;object-fit:cover;border-radius:10px;background:linear-gradient(150deg,#e9e1d5,#c6d6d5);border:1px solid rgba(15,76,92,.12)}
+.besaz-empty{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;color:#547076;font-size:11px;line-height:1.5}
+.besaz-reel-grid,.besaz-carousel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.besaz-reel-cover{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:linear-gradient(145deg,#0f4c5c,#c9a27a);display:block}
+.besaz-video{width:100%;aspect-ratio:9/16;object-fit:contain;background:#082c34;border-radius:12px;display:block}
+.besaz-carousel-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.besaz-carousel-strip img,.besaz-carousel-strip .besaz-empty{width:100px;aspect-ratio:4/5;flex:0 0 auto;object-fit:cover;border-radius:9px;background:linear-gradient(145deg,#e9e1d5,#c6d6d5)}
+.besaz-lightbox{display:none;position:fixed;inset:0;background:rgba(5,24,29,.92);z-index:99999;align-items:center;justify-content:center;padding:24px}
+.besaz-lightbox.is-open{display:flex}.besaz-lightbox img{max-width:95vw;max-height:90vh;object-fit:contain;border-radius:12px}.besaz-lightbox-close{position:absolute;top:18px;left:22px;border:0;background:#f8f1e6;color:#0f4c5c;border-radius:50%;width:42px;height:42px;font-size:28px;cursor:pointer}
+.besaz-media-card img{cursor:zoom-in}
+@media(max-width:760px){.besaz-intro-grid{grid-template-columns:1fr}.besaz-responsibilities ul{grid-template-columns:1fr}.besaz-story-grid{grid-template-columns:1fr}.besaz-reel-grid,.besaz-carousel-grid{grid-template-columns:1fr 1fr;gap:12px}.besaz-media-card{padding:14px}.besaz-card-top h4{font-size:14px}.besaz-case-card{border-radius:20px}}
+@media(max-width:430px){.besaz-reel-grid,.besaz-carousel-grid{grid-template-columns:1fr}.besaz-story-thumbs img,.besaz-story-thumbs .besaz-empty{width:72px}}
+
+/* Integration with the portfolio's existing section spacing and typography. */
+section.besaz-case-section { background: #f5ebdd; padding: clamp(42px, 7vw, 92px) 0; scroll-margin-top: 70px; }
+.besaz-case-section section.besaz-media-block { padding: 0; }
+.besaz-case-section .besaz-intro-grid { grid-template-columns: 1fr; gap: 24px; }
+.besaz-case-section .besaz-responsibilities ul { grid-template-columns: 1fr; }
+.besaz-case-section .besaz-card-top { min-height: 48px; margin-bottom: 12px; }
+.besaz-case-section .besaz-media-note { margin: 0 0 14px; }
+.besaz-case-section .besaz-story-thumbs, .besaz-case-section .besaz-carousel-strip { scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; }
+.besaz-thumb { padding: 0; border: 0; border-radius: 9px; flex: 0 0 auto; scroll-snap-align: start; background: transparent; }
+.besaz-thumb img { display: block; }
+.besaz-thumb:focus-visible { outline: 2px solid #0f4c5c; outline-offset: 3px; }
+.besaz-carousel-strip .besaz-thumb img { width: 116px; height: auto; }
+.besaz-card-top h4 { min-width: 0; }
+.besaz-media-card .besaz-empty { box-sizing: border-box; }
+.besaz-media-card .besaz-video { margin-top: 12px; }
+
+.besaz-case-section .besaz-stories-section { margin-top: clamp(42px, 6vw, 72px); scroll-margin-top: 70px; }
+.besaz-case-section .besaz-stories-section .container { width: min(1160px, calc(100% - 48px)); }
+@media (max-width: 600px) {
+  .besaz-case-section .besaz-stories-section .container { width: calc(100% - 28px); }
+}
