@@ -3691,6 +3691,53 @@
       .alka-project-heading .eyebrow { color: var(--accent); }
       .alka-project-heading h2 { margin: 0; font-size: clamp(28px, 4vw, 40px); }
       .alka-project-heading p { max-width: 700px; margin: 8px 0 0; color: var(--muted); }
+
+      section.projects-strip {
+        background: var(--sand);
+        padding: clamp(32px, 5vw, 52px) 0;
+      }
+      .projects-strip h2 {
+        margin: 0 0 18px;
+        font-size: clamp(23px, 3vw, 31px);
+      }
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .project-card {
+        display: flex;
+        flex-direction: column;
+        padding: 22px 26px;
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+      }
+      .project-card .eyebrow {
+        margin: 0 0 7px;
+        font-weight: 600;
+        color: #806344;
+      }
+      .project-card h3 { margin: 0; color: var(--teal); font-size: 23px; }
+      .project-card p { margin: 6px 0 16px; color: var(--muted); font-size: 14px; }
+      .project-card a {
+        align-self: flex-start;
+        margin-top: auto;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--teal);
+      }
+      .project-card a:hover { text-decoration: underline; }
+      .desktop-nav { gap: clamp(12px, 1.8vw, 23px); }
+      .desktop-nav a { white-space: nowrap; }
+      .mobile-toggle svg[hidden] { display: none !important; }
+      main > section[id]:not(#home), #contact { scroll-margin-top: 85px; }
+      .reveal:target { animation: none; opacity: 1; transform: none; }
+      @media (max-width: 600px) {
+        .projects-grid { grid-template-columns: 1fr; gap: 12px; }
+        .project-card { padding: 19px 20px; }
+        main > section[id]:not(#home), #contact { scroll-margin-top: 76px; }
+      }
     </style>
     <link rel="stylesheet" href="besaz-section.css" />
   </head>
@@ -3700,29 +3747,34 @@
         <a class="brand" href="#home">Atiyeh</a>
         <nav class="desktop-nav" aria-label="ناوبری اصلی">
           <a href="#home">درباره من</a>
+          <a href="#projects">پروژه‌ها</a>
           <a href="#services">حوزه‌های تخصصی</a>
-          <a href="#showcase">گالری آثار</a>
-          <a href="#besaz-store">بساز استور</a>
           <a href="#alka-project">آلکا</a>
           <a href="#results">نتایج همکاری</a>
           <a href="#stories">استراتژی استوری</a>
+          <a href="#besaz-store">بساز استور</a>
+          <a href="#showcase">گالری آثار</a>
         </nav>
         <a class="header-desktop-cta" href="#contact">مشاوره و همکاری</a>
         <button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="باز کردن منو">
           <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
             <path d="M4 7h16M4 12h16M4 17h16" />
           </svg>
+          <svg class="close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false" hidden>
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
         </button>
       </div>
       <div class="mobile-panel" id="mobileMenu">
         <nav class="container" aria-label="ناوبری موبایل">
           <a href="#home">درباره من</a>
+          <a href="#projects">پروژه‌ها</a>
           <a href="#services">حوزه‌های تخصصی</a>
-          <a href="#showcase">گالری آثار</a>
-          <a href="#besaz-store">بساز استور</a>
           <a href="#alka-project">آلکا</a>
           <a href="#results">نتایج همکاری</a>
           <a href="#stories">استراتژی استوری</a>
+          <a href="#besaz-store">بساز استور</a>
+          <a href="#showcase">گالری آثار</a>
           <a class="mobile-cta" href="#contact">مشاوره و همکاری</a>
         </nav>
       </div>
@@ -3745,11 +3797,11 @@
           <div class="container">
             <div class="eyebrow">DIGITAL MARKETING · BRAND · CONTENT</div>
             <h1 id="name">عطیه قیومی‌پور</h1>
-            <div class="hero-title" id="title">مدیر پروژه و دیجیتال مارکتینگ برند آلکا</div>
+            <div class="hero-title" id="title">هم‌بنیان‌گذار و مدیر دیجیتال مارکتینگ بساز استور · مدیر پروژه و دیجیتال مارکتینگ برند آلکا</div>
             <p class="hero-slogan" id="slogan">از هویت بصری تا رشد واقعی.</p>
             <p class="hero-text" id="heroText"></p>
             <div class="actions">
-              <a class="btn dark" href="#besaz-store">مشاهده پروژه‌ها ↗</a>
+              <a class="btn dark" href="#projects">مشاهده پروژه‌ها ↗</a>
               <a class="btn" href="#contact">ارتباط با من</a>
             </div>
           </div>
@@ -3759,7 +3811,7 @@
           <img id="profileImage" src="/images/uploads/profile.png" alt="عطیه قیومی‌پور" />
           <div id="profilePlaceholder" class="profile-placeholder"><span>عکس پروفایل پیدا نشد</span></div>
         </div>
-        <a class="hero-scroll" href="#services" aria-label="اسکرول به پایین">
+        <a class="hero-scroll" href="#projects" aria-label="اسکرول به پایین">
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -3774,64 +3826,41 @@
         </a>
       </section>
 
-      <section class="besaz-case-section" id="besaz-store" aria-labelledby="besaz-title">
+      <section id="projects" class="projects-strip" aria-labelledby="projects-title">
         <div class="container">
-          <article class="besaz-case-card">
-            <div class="besaz-eyebrow">CASE STUDY · 01 / ONGOING PROJECT</div>
-            <div class="besaz-intro-grid">
-              <div>
-                <h2 class="besaz-title" id="besaz-title">BESAZ STORE</h2>
-                <h3 class="besaz-role">هم‌بنیان‌گذار و مدیر دیجیتال مارکتینگ</h3>
-                <p class="besaz-date">آبان ۱۴۰۵ تا کنون</p>
-              </div>
-              <div class="besaz-project-summary">
-                <span class="besaz-label">درباره پروژه</span>
-                <p>بساز استور بستری برای معرفی و دیده‌شدن محصولات و پروژه‌های دیجیتال ساخته‌شده توسط سازندگان ایرانی است؛ فضایی برای ارتباط میان سازندگان و کاربران علاقه‌مند به ابزارها و محصولات دیجیتال کاربردی.</p>
-              </div>
-            </div>
-            <div class="besaz-responsibilities">
-              <span class="besaz-label">نقش و مسئولیت‌ها</span>
-              <ul>
-                <li>مدیریت و اجرای فعالیت‌های مارکتینگ و تولید محتوای اینستاگرام</li>
-                <li>تدوین استراتژی و تقویم محتوایی با هدف معرفی پروژه‌ها و جذب سازندگان مستقل</li>
-                <li>ایده‌پردازی و تولید ریلز، کاروسل و استوری با کمک هوش مصنوعی و تدوین نهایی سناریوها</li>
-                <li>طراحی هویت بصری یکپارچه محتوای پیج</li>
-                <li>نگارش کپشن، تحلیل داده‌های Insights و بهینه‌سازی عملکرد محتوا</li>
-                <li>مشارکت در تصمیم‌گیری‌های مارکتینگ و توسعه مسیر کسب‌وکار</li>
-              </ul>
-            </div>
-          </article>
-
-        </div>
-
-        <section id="besaz-stories" class="stories besaz-stories-section" aria-labelledby="besaz-stories-heading">
-          <div class="container">
-            <div class="section-head">
-              <div>
-                <div class="eyebrow">INSTAGRAM STORIES</div>
-                <h2 id="besaz-stories-heading">استوری‌های بساز استور</h2>
-              </div>
-              <p>نمونه‌ای از رشته‌استوری‌ها برای آگاهی‌بخشی، معرفی قابلیت‌ها، جذب سازندگان و هدایت مخاطب.</p>
-            </div>
-            <div id="besazStoryGallery"></div>
+          <h2 id="projects-title">پروژه‌ها</h2>
+          <div class="projects-grid">
+            <article class="project-card">
+              <div class="eyebrow">CASE STUDY · 01</div>
+              <h3>آلکا</h3>
+              <p>بازدید پیج حدود ۴ برابر در ۳ ماه همکاری</p>
+              <a href="#alka-project" aria-label="مشاهدهٔ پروژه آلکا">مشاهدهٔ پروژه ↓</a>
+            </article>
+            <article class="project-card">
+              <div class="eyebrow">CASE STUDY · 02 · ONGOING</div>
+              <h3>بساز استور</h3>
+              <p>هم‌بنیان‌گذار و مدیر دیجیتال مارکتینگ؛ پلتفرم معرفی محصولات دیجیتال ایرانی</p>
+              <a href="#besaz-store" aria-label="مشاهدهٔ پروژه بساز استور">مشاهدهٔ پروژه ↓</a>
+            </article>
           </div>
-        </section>
+        </div>
+      </section>
 
+      <section id="services" class="services reveal">
         <div class="container">
-          <section class="besaz-media-block" aria-labelledby="besaz-reels-heading">
-            <div class="besaz-section-heading"><span class="besaz-eyebrow">REELS · VIDEO CONTENT</span><h3 id="besaz-reels-heading">ریلز و محتوای ویدیویی</h3><p>از روایت مسئله و جذب سازندگان تا معرفی محصولات دیجیتال ایرانی.</p></div>
-            <div class="besaz-reel-grid" id="besaz-reels"></div>
-          </section>
-
-          <section class="besaz-media-block" aria-labelledby="besaz-carousel-heading">
-            <div class="besaz-section-heading"><span class="besaz-eyebrow">CAROUSEL · PRODUCT DISCOVERY</span><h3 id="besaz-carousel-heading">طراحی کاروسل‌های محتوایی</h3><p>محتوای چنداسلایدی برای معرفی پلتفرم و نمایش کاربرد محصولات دیجیتال.</p></div>
-            <div class="besaz-carousel-grid" id="besaz-carousels"></div>
-          </section>
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">WHAT I DO</div>
+              <h2>حوزه‌های تخصصی من</h2>
+            </div>
+            <p>چه کمکی به رشد برند شما می‌کنم؟</p>
+          </div>
+          <div class="service-grid" id="servicesGrid"></div>
         </div>
       </section>
 
       <div class="container alka-project-heading" id="alka-project" style="scroll-margin-top: 85px">
-        <div class="eyebrow">ALKA · CASE STUDY</div>
+        <div class="eyebrow">CASE STUDY · 01</div>
         <h2>آلکا</h2>
         <p>مطالعه موردی همکاری با برند آلکا؛ از بازطراحی هویت بصری و تولید محتوا تا نتایج رشد دیجیتال.</p>
       </div>
@@ -3876,7 +3905,7 @@
             <div class="rs-card">
               <p class="rs-kpi-l">بازدید پروفایل</p>
               <div class="rs-flow">
-                <b>۵٫۳ هزار</b>
+                <b>حدود ۵٫۲ هزار</b>
                 <span class="rs-ar">←</span>
                 <b>۹٫۵ هزار</b>
               </div>
@@ -3928,7 +3957,7 @@
               <div class="rs-shot">
                 <img src="images/results/before-interactions.jpg" width="1366" height="640" alt="تعامل، کلیک لینک و بازدید پروفایل ۳ ماه قبل" loading="lazy" />
               </div>
-              <figcaption><span class="rs-tag">قبل از همکاری</span>تعامل <b>حدود ۲۰ هزار</b>؛ کلیک لینک بیو <b>۰</b>؛ بازدید پروفایل <b>۵٫۳ هزار</b>.</figcaption>
+              <figcaption><span class="rs-tag">قبل از همکاری</span>تعامل <b>حدود ۲۰ هزار</b>؛ کلیک لینک بیو <b>۰</b>؛ بازدید پروفایل <b>حدود ۵٫۲ هزار</b>.</figcaption>
             </figure>
             <figure class="rs-fig">
               <!-- images/results/after-interactions.jpg -->
@@ -4208,19 +4237,6 @@
               </figure>
             </div>
           </article>
-        </div>
-      </section>
-
-      <section id="services" class="services reveal">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <div class="eyebrow">WHAT I DO</div>
-              <h2>حوزه‌های تخصصی من</h2>
-            </div>
-            <p>چه کمکی به رشد برند شما می‌کنم؟</p>
-          </div>
-          <div class="service-grid" id="servicesGrid"></div>
         </div>
       </section>
 
@@ -4782,343 +4798,6 @@
           </div>
         </div>
       </section>
-      <section class="creative-hero" id="showcase" aria-labelledby="showcaseTitle">
-        <div class="container creative-hero-inner">
-          <div class="creative-hero-visual">
-            <img src="images/uploads/creative-ai/ai-creative-studio.png" alt="تصویر خلاقانه‌ی هوش مصنوعی در کنار سردیس و گل‌آرایی" loading="lazy" decoding="async" />
-          </div>
-          <div class="creative-hero-copy">
-            <p class="creative-eyebrow">AI CREATIVE PORTFOLIO</p>
-            <h2 id="showcaseTitle">دنیای خلاقیت با هوش مصنوعی</h2>
-            <p>از ایده و مهندسی پرامپت تا تصویرسازی و محتوای بصری؛ هر تصویر با هدف و هویت برند شکل می‌گیرد.</p>
-            <a class="creative-link" href="#creative-gallery">مشاهده آثار <span aria-hidden="true">←</span></a>
-          </div>
-        </div>
-      </section>
-
-      <section class="creative-showcase" id="creative-gallery" aria-label="نمونه آثار خلاقانه">
-        <div class="container">
-          <div class="creative-filters" role="group" aria-label="فیلتر نمونه‌کارها">
-            <button class="creative-filter" type="button" data-filter="product" aria-pressed="true">تبلیغات محصول</button>
-            <button class="creative-filter" type="button" data-filter="business-card" aria-pressed="false">طراحی کارت ویزیت</button>
-            <button class="creative-filter" type="button" data-filter="poster" aria-pressed="false">طراحی پوستر</button>
-            <button class="creative-filter" type="button" data-filter="website-banner" aria-pressed="false">طراحی بنر سایت</button>
-          </div>
-          <div class="creative-grid">
-            <div class="creative-grid-portrait">
-              <a class="creative-card" href="images/uploads/creative-ai/dove-coconut-cream.jpg" target="_blank" rel="noopener" data-category="product">
-                <div class="creative-card-media">
-                  <img src="images/uploads/creative-ai/dove-coconut-cream.jpg" alt="تبلیغ کرم دست Dove با نارگیل و پاشش شیر" loading="lazy" decoding="async" />
-                </div>
-                <span class="creative-card-caption"><span>تبلیغ کرم Dove با نارگیل</span></span>
-              </a>
-              <a class="creative-card" href="images/uploads/creative-ai/dove-cream-campaign.jpg" target="_blank" rel="noopener" data-category="product">
-                <div class="creative-card-media">
-                  <img
-                    src="images/uploads/creative-ai/dove-cream-campaign.jpg"
-                    alt="تصویر تبلیغاتی کرم Dove در فضایی روشن با نارگیل و شیر"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <span class="creative-card-caption"><span>تبلیغ تصویری کرم Dove</span></span>
-              </a>
-              <a class="creative-card" href="images/uploads/creative-ai/vanilla-skin-perfume.jpg" target="_blank" rel="noopener" data-category="product">
-                <div class="creative-card-media">
-                  <img
-                    src="images/uploads/creative-ai/vanilla-skin-perfume.jpg"
-                    alt="مجموعه نماهای تبلیغاتی عطر Vanilla Skin در فضایی مه‌آلود"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <span class="creative-card-caption"><span>فضاسازی تبلیغاتی عطر Vanilla Skin</span></span>
-              </a>
-              <a class="creative-card" href="images/uploads/creative-ai/blue-fashion-look.jpg" target="_blank" rel="noopener" data-category="product">
-                <div class="creative-card-media">
-                  <img src="images/uploads/creative-ai/blue-fashion-look.jpg" alt="تصویر فشن با لباس آبی‌وسفید در فضای داخلی روشن" loading="lazy" decoding="async" />
-                </div>
-                <span class="creative-card-caption"><span>تصویرسازی آنلاین شاپ</span></span>
-              </a>
-              <a class="creative-card" href="images/uploads/creative-ai/homayoun-shajarian-poster.jpg" target="_blank" rel="noopener" data-category="poster">
-                <div class="creative-card-media">
-                  <img
-                    src="images/uploads/creative-ai/homayoun-shajarian-poster.jpg"
-                    alt="پوستر فارسی کنسرت همایون شجریان با ترکیب‌بندی تیره"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <span class="creative-card-caption"><span>پوستر کنسرت همایون شجریان</span></span>
-              </a>
-              <a class="creative-card" href="images/uploads/creative-ai/music-festival-poster.jpg" target="_blank" rel="noopener" data-category="poster">
-                <div class="creative-card-media">
-                  <img
-                    src="images/uploads/creative-ai/music-festival-poster.jpg"
-                    alt="پوستر گرافیکی دومین جشنواره موسیقی عبدالقادر مراغی"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <span class="creative-card-caption"><span>پوستر جشنواره موسیقی</span></span>
-              </a>
-              <a class="creative-card" href="images/uploads/creative-ai/abbasi-black-jewelry-brand.jpg" target="_blank" rel="noopener" data-category="business-card">
-                <div class="creative-card-media">
-                  <img
-                    src="images/uploads/creative-ai/abbasi-black-jewelry-brand.jpg"
-                    alt="کارت ویزیت مشکی و طلایی گالری طلای عباسی روی سنگ تیره"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <span class="creative-card-caption"><span>طراحی کارت ویزیت گالری طلای عباسی</span></span>
-              </a>
-              <a class="creative-card" href="images/uploads/creative-ai/lopilo-kids-store-brand.jpg" target="_blank" rel="noopener" data-category="business-card">
-                <div class="creative-card-media">
-                  <img
-                    src="images/uploads/creative-ai/lopilo-kids-store-brand.jpg"
-                    alt="کارت ویزیت فروشگاه لباس و وسایل کودک لوپیلو با تصویر زرافه"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <span class="creative-card-caption"><span>طراحی کارت ویزیت فروشگاه کودک لوپیلو</span></span>
-              </a>
-              <a class="creative-card" href="images/uploads/creative-ai/peransa-salon-brand.jpg" target="_blank" rel="noopener" data-category="business-card">
-                <div class="creative-card-media">
-                  <img src="images/uploads/creative-ai/peransa-salon-brand.jpg" alt="کارت ویزیت کرم‌رنگ مزون پرانسا با گل سفید" loading="lazy" decoding="async" />
-                </div>
-                <span class="creative-card-caption"><span>طراحی کارت ویزیت مزون پرانسا</span></span>
-              </a>
-              <a class="creative-card" href="images/uploads/creative-ai/abbasi-green-jewelry-brand.jpg" target="_blank" rel="noopener" data-category="business-card">
-                <div class="creative-card-media">
-                  <img
-                    src="images/uploads/creative-ai/abbasi-green-jewelry-brand.jpg"
-                    alt="کارت‌های سبز و طلایی گالری طلای عباسی با قطب‌نما و روبان"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <span class="creative-card-caption"><span>طراحی کارت ویزیت گالری عباسی</span></span>
-              </a>
- <a class="creative-card" href="images/uploads/creative-ai/verta-cafe-brand.jpg" target="_blank" rel="noopener" data-category="business-card">
-                <div class="creative-card-media">
-                  <img src="images/uploads/creative-ai/verta-cafe-brand.jpg" alt="کارت ویزیت کافه ورتا روی بشقاب سرامیکی" loading="lazy" decoding="async" />
-                </div>
-                <span class="creative-card-caption"><span>طراحی کارت ویزیت کافه ورتا</span></span>
-              </a>
-
-              <a class="creative-card" href="images/uploads/creative-ai/majidi-tools-brand.jpg" target="_blank" rel="noopener" data-category="business-card">
-                <div class="creative-card-media">
-                  <img src="images/uploads/creative-ai/majidi-tools-brand.jpg" alt="کارت ویزیت فلزی ابزارآلات مجیدی در فضای صنعتی" loading="lazy" decoding="async" />
-                </div>
-                <span class="creative-card-caption"><span>طراحی کارت ویزیت ابزارآلات مجیدی</span></span>
-              </a>
-
-              <a class="creative-card" href="images/uploads/creative-ai/farsh-iranmanesh-brand.jpg" target="_blank" rel="noopener" data-category="business-card">
-                <div class="creative-card-media">
-                  <img
-                    src="images/uploads/creative-ai/farsh-iranmanesh-brand.jpg"
-                    alt="کارت ویزیت با نقوش فرش ایرانی برای برند ایران‌منش"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <span class="creative-card-caption"><span>طراحی کارت ویزیت فرش ایران‌منش</span></span>
-              </a>
-              <a class="creative-card" href="images/uploads/creative-ai/iranmanesh-brand-detail.jpg" target="_blank" rel="noopener" data-category="business-card">
-                <div class="creative-card-media">
-                  <img
-                    src="images/uploads/creative-ai/iranmanesh-brand-detail.jpg"
-                    alt="نمای نزدیک بافت و حاشیه‌ی طرح فرش ایرانی روی کارت ویزیت"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <span class="creative-card-caption"><span>جزئیات کارت ویزیت فرش ایران‌منش</span></span>
-              </a>
-            
-
- 
-
-
-              <a class="creative-card" href="images/uploads/creative-ai/soldosh-pastry-brand.jpg" target="_blank" rel="noopener" data-category="business-card">
-                <div class="creative-card-media">
-                  <img
-                    src="images/uploads/creative-ai/soldosh-pastry-brand.jpg"
-                    alt="کارت‌های هویت بصری قنادی سولدوش با تصویر کیک گل‌آرایی‌شده"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <span class="creative-card-caption"><span>طراحی کارت ویزیت قنادی سولدوش</span></span>
-              </a>
-              <a class="creative-card" href="images/uploads/creative-ai/soldosh-pastry-cards.jpg" target="_blank" rel="noopener" data-category="business-card">
-                <div class="creative-card-media">
-                  <img
-                    src="images/uploads/creative-ai/soldosh-pastry-cards.jpg"
-                    alt="کارت‌های رنگی قنادی سولدوش با تصویر شیرینی و تمشک"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <span class="creative-card-caption"><span>طراحی کارت ویزیت قنادی سولدوش</span></span>
-              </a>
-            </div>
-            <div class="creative-grid-landscape">
-              <a class="creative-card" href="images/uploads/creative-ai/iranian-rug-car.jpg" target="_blank" rel="noopener" data-category="product">
-                <div class="creative-card-media">
-                  <img src="images/uploads/creative-ai/iranian-rug-car.jpg" alt="خودروی مرسدس با طرح فرش ایرانی در محوطه‌ای سنتی" loading="lazy" decoding="async" />
-                </div>
-                <span class="creative-card-caption"><span>خودرو با طرح فرش ایرانی</span></span>
-              </a>
-              <a class="creative-card" href="images/uploads/creative-ai/iranian-rug-car-details.jpg" target="_blank" rel="noopener" data-category="product">
-                <div class="creative-card-media">
-                  <img
-                    src="images/uploads/creative-ai/iranian-rug-car-details.jpg"
-                    alt="نمای نزدیک از جزئیات طرح فرش روی بدنه و آینه‌ی خودرو"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <span class="creative-card-caption"><span>جزئیات طرح فرش روی خودرو</span></span>
-              </a>
-              <a class="creative-card creative-card-encre-noire" href="images/uploads/creative-ai/encre-noire-perfume.jpg" target="_blank" rel="noopener" data-category="product">
-                <div class="creative-card-media">
-                  <img
-                    src="images/uploads/creative-ai/encre-noire-perfume.jpg"
-                    alt="مجموعه نماهای تبلیغاتی عطر Encre Noire با نورپردازی تیره"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <span class="creative-card-caption"><span>فضاسازی تبلیغاتی عطر Encre Noire</span></span>
-              </a>
-              <a class="creative-card" href="images/uploads/creative-ai/lafarerr-sunscreen-campaign.jpg" target="_blank" rel="noopener" data-category="website-banner">
-                <div class="creative-card-media">
-                  <img
-                    src="images/uploads/creative-ai/lafarerr-sunscreen-campaign.jpg"
-                    alt="طرح تبلیغاتی ضدآفتاب لافارر با پیام فارسی و زمینه‌ی صورتی"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <span class="creative-card-caption"><span>بنر سایت لافارر</span></span>
-              </a>
-              <a class="creative-card" href="images/uploads/creative-ai/mourning-banner-teal.jpg" target="_blank" rel="noopener" data-category="website-banner">
-                <div class="creative-card-media">
-                  <img
-                    src="images/uploads/creative-ai/mourning-banner-teal.jpg"
-                    alt="بنر افقی عزای هشتم با شمع و نقوش اسلامی در زمینه‌ی سبز تیره"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <span class="creative-card-caption"><span>بنر مناسبتی عزای هشتم</span></span>
-              </a>
-              <a class="creative-card" href="images/uploads/creative-ai/mourning-banner-gold.jpg" target="_blank" rel="noopener" data-category="website-banner">
-                <div class="creative-card-media">
-                  <img
-                    src="images/uploads/creative-ai/mourning-banner-gold.jpg"
-                    alt="بنر افقی شهادت امام رضا با شمع، کبوتر و گنبد طلایی"
-                    loading="lazy"
-                    decoding="async" />
-                </div>
-                <span class="creative-card-caption"><span>بنر شهادت امام رضا (ع)</span></span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="prompt-feature" aria-labelledby="promptTitle">
-         <div>
-           <p style="margin-top: 20px; font-size: 18px; font-weight: 700; text-align: center;">.نمایش نمونه سناریوهای اختصاصی</p>
-          <div class="prompt-scenarios" aria-label="نمونه سناریوها">
-            <button class="prompt-cta" type="button" data-prompt-scenario="۱"><span aria-hidden="true">←</span>مشاهده نمونه سناریو ریلز</button>
-            <button class="prompt-cta" type="button" data-prompt-scenario="۲"><span aria-hidden="true">←</span>مشاهده نمونه سناریو کاروسل</button>
-            <button class="prompt-cta" type="button" data-prompt-scenario="۳"><span aria-hidden="true">←</span>مشاهده نمونه سناریو ریلز </button>
-            <button class="prompt-cta" type="button" data-prompt-scenario="۴"><span aria-hidden="true">←</span>مشاهده نمونه سناریو ریلز </button>
-          </div>
-        </div>
-        <div class="prompt-copy">
-          <p class="creative-eyebrow">PROMPT ENGINEERING</p>
-          <h2 id="promptTitle">مهندسی پرامپت؛ پلی میان ایده و خروجی</h2>
-         <p>ایده‌پردازی و تولید پیش‌نویس سناریوهای محتوایی با کمک هوش مصنوعی و مهندسی پرامپت؛ سپس بازبینی، اصلاح و تدوین نسخه نهایی بر اساس داده‌های تحلیلی و تجربه اجرایی خودم است.
-هوش مصنوعی نقطه شروع فرایند است؛ ساختار نهایی، لحن، پیام و مسیر روایت با تحلیل و تصمیم‌گیری تخصصی خودم شکل می‌گیرد.</p>
-         
-        </div>
-       
-       
-      </section>
-
-      <section class="creative-process" id="creative-process" aria-labelledby="processTitle">
-        <div class="container">
-          <div class="process-heading"><h2 id="processTitle">فرایند خلق اثر</h2></div>
-          <div class="process-steps">
-            <article class="process-step">
-              <div class="process-step-head">
-                <span class="process-number">۱</span>
-                <svg class="process-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                  <path d="M12 3v2m0 14v2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42M3 12h2m14 0h2M5.64 18.36l1.42-1.42m9.88-9.88 1.42-1.42" />
-                  <circle cx="12" cy="12" r="4" />
-                </svg>
-              </div>
-              <h3>ایده‌پردازی</h3>
-              <p>انتخاب موضوع، شناخت مخاطب و مشخص‌کردن هدف هر اثر.</p>
-            </article>
-            <article class="process-step">
-              <div class="process-step-head">
-                <span class="process-number">۲</span>
-                <svg class="process-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                  <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" />
-                </svg>
-              </div>
-              <h3>پرامپت‌نویسی</h3>
-              <p>مهندسی پرامپت دقیق برای ساخت تصویری هماهنگ با ایده.</p>
-            </article>
-            <article class="process-step">
-              <div class="process-step-head">
-                <span class="process-number">۳</span>
-                <svg class="process-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                  <rect x="3" y="3" width="18" height="18" rx="3" />
-                  <circle cx="8.5" cy="8.5" r="1.5" />
-                  <path d="m21 15-5-5L5 21" />
-                </svg>
-              </div>
-              <h3>خروجی نهایی</h3>
-              <p>ویرایش و بهینه‌سازی تصویر تا رسیدن به نتیجه‌ای آماده انتشار.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <div class="atiyeh-footer" style="background: var(--paper)">
-
-  <div class="atiyeh-footer__wave">
-    <svg
-      viewBox="0 0 1440 220"
-      preserveAspectRatio="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <!-- گوشه کرم‌رنگ سمت راست -->
-      <path
-        d="
-          M 1050 160
-          C 1190 125, 1320 55, 1440 5
-          L 1440 220
-          C 1300 218, 1170 195, 1050 160
-          Z
-        "
-        fill="#EEDFCB"
-      />
-
-      <!-- موج اصلی سبزآبی -->
-      <path
-        d="
-          M 0 68
-          C 120 112, 250 138, 390 133
-          C 520 128, 590 96, 740 96
-          C 880 96, 970 125, 1100 157
-          C 1230 189, 1345 206, 1440 205
-          L 1440 220
-          L 0 220
-          Z
-        "
-        fill="#104651"
-      />
-    </svg>
-  </div>
-
-
-</div>
-
       <section id="gallery" class="gallery reveal">
         <div class="container">
           <div class="section-head">
@@ -5855,6 +5534,399 @@
         </div>
       </section>
 
+      <section class="besaz-case-section" id="besaz-store" aria-labelledby="besaz-title">
+        <div class="container">
+          <article class="besaz-case-card">
+            <div class="besaz-eyebrow">CASE STUDY · 02 / ONGOING PROJECT</div>
+            <div class="besaz-intro-grid">
+              <div>
+                <h2 class="besaz-title" id="besaz-title">BESAZ STORE</h2>
+                <h3 class="besaz-role">هم‌بنیان‌گذار و مدیر دیجیتال مارکتینگ</h3>
+                <p class="besaz-date">آبان ۱۴۰۵ تا کنون</p>
+              </div>
+              <div class="besaz-project-summary">
+                <span class="besaz-label">درباره پروژه</span>
+                <p>بساز استور بستری برای معرفی و دیده‌شدن محصولات و پروژه‌های دیجیتال ساخته‌شده توسط سازندگان ایرانی است؛ فضایی برای ارتباط میان سازندگان و کاربران علاقه‌مند به ابزارها و محصولات دیجیتال کاربردی.</p>
+              </div>
+            </div>
+            <div class="besaz-responsibilities">
+              <span class="besaz-label">نقش و مسئولیت‌ها</span>
+              <ul>
+                <li>مدیریت و اجرای فعالیت‌های مارکتینگ و تولید محتوای اینستاگرام</li>
+                <li>تدوین استراتژی و تقویم محتوایی با هدف معرفی پروژه‌ها و جذب سازندگان مستقل</li>
+                <li>ایده‌پردازی و تولید ریلز، کاروسل و استوری با کمک هوش مصنوعی و تدوین نهایی سناریوها</li>
+                <li>طراحی هویت بصری یکپارچه محتوای پیج</li>
+                <li>نگارش کپشن، تحلیل داده‌های Insights و بهینه‌سازی عملکرد محتوا</li>
+                <li>مشارکت در تصمیم‌گیری‌های مارکتینگ و توسعه مسیر کسب‌وکار</li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+
+        <section id="besaz-stories" class="stories besaz-stories-section" aria-labelledby="besaz-stories-heading">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <div class="eyebrow">INSTAGRAM STORIES</div>
+                <h2 id="besaz-stories-heading">استوری‌های بساز استور</h2>
+              </div>
+              <p>نمونه‌ای از رشته‌استوری‌ها برای آگاهی‌بخشی، معرفی قابلیت‌ها، جذب سازندگان و هدایت مخاطب.</p>
+            </div>
+            <div id="besazStoryGallery"></div>
+          </div>
+        </section>
+
+        <div class="container">
+          <section class="besaz-media-block" aria-labelledby="besaz-reels-heading">
+            <div class="besaz-section-heading"><span class="besaz-eyebrow">REELS · VIDEO CONTENT</span><h3 id="besaz-reels-heading">ریلز و محتوای ویدیویی</h3><p>از روایت مسئله و جذب سازندگان تا معرفی محصولات دیجیتال ایرانی.</p></div>
+            <div class="besaz-reel-grid" id="besaz-reels"></div>
+          </section>
+
+          <section class="besaz-media-block" aria-labelledby="besaz-carousel-heading">
+            <div class="besaz-section-heading"><span class="besaz-eyebrow">CAROUSEL · PRODUCT DISCOVERY</span><h3 id="besaz-carousel-heading">طراحی کاروسل‌های محتوایی</h3><p>محتوای چنداسلایدی برای معرفی پلتفرم و نمایش کاربرد محصولات دیجیتال.</p></div>
+            <div class="besaz-carousel-grid" id="besaz-carousels"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="creative-hero" id="showcase" aria-labelledby="showcaseTitle">
+        <div class="container creative-hero-inner">
+          <div class="creative-hero-visual">
+            <img src="images/uploads/creative-ai/ai-creative-studio.png" alt="تصویر خلاقانه‌ی هوش مصنوعی در کنار سردیس و گل‌آرایی" loading="lazy" decoding="async" />
+          </div>
+          <div class="creative-hero-copy">
+            <p class="creative-eyebrow">AI CREATIVE PORTFOLIO</p>
+            <h2 id="showcaseTitle">دنیای خلاقیت با هوش مصنوعی</h2>
+            <p>از ایده و مهندسی پرامپت تا تصویرسازی و محتوای بصری؛ هر تصویر با هدف و هویت برند شکل می‌گیرد.</p>
+            <a class="creative-link" href="#creative-gallery">مشاهده آثار <span aria-hidden="true">←</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="creative-showcase" id="creative-gallery" aria-label="نمونه آثار خلاقانه">
+        <div class="container">
+          <div class="creative-filters" role="group" aria-label="فیلتر نمونه‌کارها">
+            <button class="creative-filter" type="button" data-filter="product" aria-pressed="true">تبلیغات محصول</button>
+            <button class="creative-filter" type="button" data-filter="business-card" aria-pressed="false">طراحی کارت ویزیت</button>
+            <button class="creative-filter" type="button" data-filter="poster" aria-pressed="false">طراحی پوستر</button>
+            <button class="creative-filter" type="button" data-filter="website-banner" aria-pressed="false">طراحی بنر سایت</button>
+          </div>
+          <div class="creative-grid">
+            <div class="creative-grid-portrait">
+              <a class="creative-card" href="images/uploads/creative-ai/dove-coconut-cream.jpg" target="_blank" rel="noopener" data-category="product">
+                <div class="creative-card-media">
+                  <img src="images/uploads/creative-ai/dove-coconut-cream.jpg" alt="تبلیغ کرم دست Dove با نارگیل و پاشش شیر" loading="lazy" decoding="async" />
+                </div>
+                <span class="creative-card-caption"><span>تبلیغ کرم Dove با نارگیل</span></span>
+              </a>
+              <a class="creative-card" href="images/uploads/creative-ai/dove-cream-campaign.jpg" target="_blank" rel="noopener" data-category="product">
+                <div class="creative-card-media">
+                  <img
+                    src="images/uploads/creative-ai/dove-cream-campaign.jpg"
+                    alt="تصویر تبلیغاتی کرم Dove در فضایی روشن با نارگیل و شیر"
+                    loading="lazy"
+                    decoding="async" />
+                </div>
+                <span class="creative-card-caption"><span>تبلیغ تصویری کرم Dove</span></span>
+              </a>
+              <a class="creative-card" href="images/uploads/creative-ai/vanilla-skin-perfume.jpg" target="_blank" rel="noopener" data-category="product">
+                <div class="creative-card-media">
+                  <img
+                    src="images/uploads/creative-ai/vanilla-skin-perfume.jpg"
+                    alt="مجموعه نماهای تبلیغاتی عطر Vanilla Skin در فضایی مه‌آلود"
+                    loading="lazy"
+                    decoding="async" />
+                </div>
+                <span class="creative-card-caption"><span>فضاسازی تبلیغاتی عطر Vanilla Skin</span></span>
+              </a>
+              <a class="creative-card" href="images/uploads/creative-ai/blue-fashion-look.jpg" target="_blank" rel="noopener" data-category="product">
+                <div class="creative-card-media">
+                  <img src="images/uploads/creative-ai/blue-fashion-look.jpg" alt="تصویر فشن با لباس آبی‌وسفید در فضای داخلی روشن" loading="lazy" decoding="async" />
+                </div>
+                <span class="creative-card-caption"><span>تصویرسازی آنلاین شاپ</span></span>
+              </a>
+              <a class="creative-card" href="images/uploads/creative-ai/homayoun-shajarian-poster.jpg" target="_blank" rel="noopener" data-category="poster">
+                <div class="creative-card-media">
+                  <img
+                    src="images/uploads/creative-ai/homayoun-shajarian-poster.jpg"
+                    alt="پوستر فارسی کنسرت همایون شجریان با ترکیب‌بندی تیره"
+                    loading="lazy"
+                    decoding="async" />
+                </div>
+                <span class="creative-card-caption"><span>پوستر کنسرت همایون شجریان</span></span>
+              </a>
+              <a class="creative-card" href="images/uploads/creative-ai/music-festival-poster.jpg" target="_blank" rel="noopener" data-category="poster">
+                <div class="creative-card-media">
+                  <img
+                    src="images/uploads/creative-ai/music-festival-poster.jpg"
+                    alt="پوستر گرافیکی دومین جشنواره موسیقی عبدالقادر مراغی"
+                    loading="lazy"
+                    decoding="async" />
+                </div>
+                <span class="creative-card-caption"><span>پوستر جشنواره موسیقی</span></span>
+              </a>
+              <a class="creative-card" href="images/uploads/creative-ai/abbasi-black-jewelry-brand.jpg" target="_blank" rel="noopener" data-category="business-card">
+                <div class="creative-card-media">
+                  <img
+                    src="images/uploads/creative-ai/abbasi-black-jewelry-brand.jpg"
+                    alt="کارت ویزیت مشکی و طلایی گالری طلای عباسی روی سنگ تیره"
+                    loading="lazy"
+                    decoding="async" />
+                </div>
+                <span class="creative-card-caption"><span>طراحی کارت ویزیت گالری طلای عباسی</span></span>
+              </a>
+              <a class="creative-card" href="images/uploads/creative-ai/lopilo-kids-store-brand.jpg" target="_blank" rel="noopener" data-category="business-card">
+                <div class="creative-card-media">
+                  <img
+                    src="images/uploads/creative-ai/lopilo-kids-store-brand.jpg"
+                    alt="کارت ویزیت فروشگاه لباس و وسایل کودک لوپیلو با تصویر زرافه"
+                    loading="lazy"
+                    decoding="async" />
+                </div>
+                <span class="creative-card-caption"><span>طراحی کارت ویزیت فروشگاه کودک لوپیلو</span></span>
+              </a>
+              <a class="creative-card" href="images/uploads/creative-ai/peransa-salon-brand.jpg" target="_blank" rel="noopener" data-category="business-card">
+                <div class="creative-card-media">
+                  <img src="images/uploads/creative-ai/peransa-salon-brand.jpg" alt="کارت ویزیت کرم‌رنگ مزون پرانسا با گل سفید" loading="lazy" decoding="async" />
+                </div>
+                <span class="creative-card-caption"><span>طراحی کارت ویزیت مزون پرانسا</span></span>
+              </a>
+              <a class="creative-card" href="images/uploads/creative-ai/abbasi-green-jewelry-brand.jpg" target="_blank" rel="noopener" data-category="business-card">
+                <div class="creative-card-media">
+                  <img
+                    src="images/uploads/creative-ai/abbasi-green-jewelry-brand.jpg"
+                    alt="کارت‌های سبز و طلایی گالری طلای عباسی با قطب‌نما و روبان"
+                    loading="lazy"
+                    decoding="async" />
+                </div>
+                <span class="creative-card-caption"><span>طراحی کارت ویزیت گالری عباسی</span></span>
+              </a>
+ <a class="creative-card" href="images/uploads/creative-ai/verta-cafe-brand.jpg" target="_blank" rel="noopener" data-category="business-card">
+                <div class="creative-card-media">
+                  <img src="images/uploads/creative-ai/verta-cafe-brand.jpg" alt="کارت ویزیت کافه ورتا روی بشقاب سرامیکی" loading="lazy" decoding="async" />
+                </div>
+                <span class="creative-card-caption"><span>طراحی کارت ویزیت کافه ورتا</span></span>
+              </a>
+
+              <a class="creative-card" href="images/uploads/creative-ai/majidi-tools-brand.jpg" target="_blank" rel="noopener" data-category="business-card">
+                <div class="creative-card-media">
+                  <img src="images/uploads/creative-ai/majidi-tools-brand.jpg" alt="کارت ویزیت فلزی ابزارآلات مجیدی در فضای صنعتی" loading="lazy" decoding="async" />
+                </div>
+                <span class="creative-card-caption"><span>طراحی کارت ویزیت ابزارآلات مجیدی</span></span>
+              </a>
+
+              <a class="creative-card" href="images/uploads/creative-ai/farsh-iranmanesh-brand.jpg" target="_blank" rel="noopener" data-category="business-card">
+                <div class="creative-card-media">
+                  <img
+                    src="images/uploads/creative-ai/farsh-iranmanesh-brand.jpg"
+                    alt="کارت ویزیت با نقوش فرش ایرانی برای برند ایران‌منش"
+                    loading="lazy"
+                    decoding="async" />
+                </div>
+                <span class="creative-card-caption"><span>طراحی کارت ویزیت فرش ایران‌منش</span></span>
+              </a>
+              <a class="creative-card" href="images/uploads/creative-ai/iranmanesh-brand-detail.jpg" target="_blank" rel="noopener" data-category="business-card">
+                <div class="creative-card-media">
+                  <img
+                    src="images/uploads/creative-ai/iranmanesh-brand-detail.jpg"
+                    alt="نمای نزدیک بافت و حاشیه‌ی طرح فرش ایرانی روی کارت ویزیت"
+                    loading="lazy"
+                    decoding="async" />
+                </div>
+                <span class="creative-card-caption"><span>جزئیات کارت ویزیت فرش ایران‌منش</span></span>
+              </a>
+
+
+
+
+
+              <a class="creative-card" href="images/uploads/creative-ai/soldosh-pastry-brand.jpg" target="_blank" rel="noopener" data-category="business-card">
+                <div class="creative-card-media">
+                  <img
+                    src="images/uploads/creative-ai/soldosh-pastry-brand.jpg"
+                    alt="کارت‌های هویت بصری قنادی سولدوش با تصویر کیک گل‌آرایی‌شده"
+                    loading="lazy"
+                    decoding="async" />
+                </div>
+                <span class="creative-card-caption"><span>طراحی کارت ویزیت قنادی سولدوش</span></span>
+              </a>
+              <a class="creative-card" href="images/uploads/creative-ai/soldosh-pastry-cards.jpg" target="_blank" rel="noopener" data-category="business-card">
+                <div class="creative-card-media">
+                  <img
+                    src="images/uploads/creative-ai/soldosh-pastry-cards.jpg"
+                    alt="کارت‌های رنگی قنادی سولدوش با تصویر شیرینی و تمشک"
+                    loading="lazy"
+                    decoding="async" />
+                </div>
+                <span class="creative-card-caption"><span>طراحی کارت ویزیت قنادی سولدوش</span></span>
+              </a>
+            </div>
+            <div class="creative-grid-landscape">
+              <a class="creative-card" href="images/uploads/creative-ai/iranian-rug-car.jpg" target="_blank" rel="noopener" data-category="product">
+                <div class="creative-card-media">
+                  <img src="images/uploads/creative-ai/iranian-rug-car.jpg" alt="خودروی مرسدس با طرح فرش ایرانی در محوطه‌ای سنتی" loading="lazy" decoding="async" />
+                </div>
+                <span class="creative-card-caption"><span>خودرو با طرح فرش ایرانی</span></span>
+              </a>
+              <a class="creative-card" href="images/uploads/creative-ai/iranian-rug-car-details.jpg" target="_blank" rel="noopener" data-category="product">
+                <div class="creative-card-media">
+                  <img
+                    src="images/uploads/creative-ai/iranian-rug-car-details.jpg"
+                    alt="نمای نزدیک از جزئیات طرح فرش روی بدنه و آینه‌ی خودرو"
+                    loading="lazy"
+                    decoding="async" />
+                </div>
+                <span class="creative-card-caption"><span>جزئیات طرح فرش روی خودرو</span></span>
+              </a>
+              <a class="creative-card creative-card-encre-noire" href="images/uploads/creative-ai/encre-noire-perfume.jpg" target="_blank" rel="noopener" data-category="product">
+                <div class="creative-card-media">
+                  <img
+                    src="images/uploads/creative-ai/encre-noire-perfume.jpg"
+                    alt="مجموعه نماهای تبلیغاتی عطر Encre Noire با نورپردازی تیره"
+                    loading="lazy"
+                    decoding="async" />
+                </div>
+                <span class="creative-card-caption"><span>فضاسازی تبلیغاتی عطر Encre Noire</span></span>
+              </a>
+              <a class="creative-card" href="images/uploads/creative-ai/lafarerr-sunscreen-campaign.jpg" target="_blank" rel="noopener" data-category="website-banner">
+                <div class="creative-card-media">
+                  <img
+                    src="images/uploads/creative-ai/lafarerr-sunscreen-campaign.jpg"
+                    alt="طرح تبلیغاتی ضدآفتاب لافارر با پیام فارسی و زمینه‌ی صورتی"
+                    loading="lazy"
+                    decoding="async" />
+                </div>
+                <span class="creative-card-caption"><span>بنر سایت لافارر</span></span>
+              </a>
+              <a class="creative-card" href="images/uploads/creative-ai/mourning-banner-teal.jpg" target="_blank" rel="noopener" data-category="website-banner">
+                <div class="creative-card-media">
+                  <img
+                    src="images/uploads/creative-ai/mourning-banner-teal.jpg"
+                    alt="بنر افقی عزای هشتم با شمع و نقوش اسلامی در زمینه‌ی سبز تیره"
+                    loading="lazy"
+                    decoding="async" />
+                </div>
+                <span class="creative-card-caption"><span>بنر مناسبتی عزای هشتم</span></span>
+              </a>
+              <a class="creative-card" href="images/uploads/creative-ai/mourning-banner-gold.jpg" target="_blank" rel="noopener" data-category="website-banner">
+                <div class="creative-card-media">
+                  <img
+                    src="images/uploads/creative-ai/mourning-banner-gold.jpg"
+                    alt="بنر افقی شهادت امام رضا با شمع، کبوتر و گنبد طلایی"
+                    loading="lazy"
+                    decoding="async" />
+                </div>
+                <span class="creative-card-caption"><span>بنر شهادت امام رضا (ع)</span></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="prompt-feature" aria-labelledby="promptTitle">
+         <div>
+           <p style="margin-top: 20px; font-size: 18px; font-weight: 700; text-align: center;">.نمایش نمونه سناریوهای اختصاصی</p>
+          <div class="prompt-scenarios" aria-label="نمونه سناریوها">
+            <button class="prompt-cta" type="button" data-prompt-scenario="۱"><span aria-hidden="true">←</span>مشاهده نمونه سناریو ریلز</button>
+            <button class="prompt-cta" type="button" data-prompt-scenario="۲"><span aria-hidden="true">←</span>مشاهده نمونه سناریو کاروسل</button>
+            <button class="prompt-cta" type="button" data-prompt-scenario="۳"><span aria-hidden="true">←</span>مشاهده نمونه سناریو ریلز </button>
+            <button class="prompt-cta" type="button" data-prompt-scenario="۴"><span aria-hidden="true">←</span>مشاهده نمونه سناریو ریلز </button>
+          </div>
+        </div>
+        <div class="prompt-copy">
+          <p class="creative-eyebrow">PROMPT ENGINEERING</p>
+          <h2 id="promptTitle">مهندسی پرامپت؛ پلی میان ایده و خروجی</h2>
+         <p>ایده‌پردازی و تولید پیش‌نویس سناریوهای محتوایی با کمک هوش مصنوعی و مهندسی پرامپت؛ سپس بازبینی، اصلاح و تدوین نسخه نهایی بر اساس داده‌های تحلیلی و تجربه اجرایی خودم است.
+هوش مصنوعی نقطه شروع فرایند است؛ ساختار نهایی، لحن، پیام و مسیر روایت با تحلیل و تصمیم‌گیری تخصصی خودم شکل می‌گیرد.</p>
+
+        </div>
+
+
+      </section>
+
+      <section class="creative-process" id="creative-process" aria-labelledby="processTitle">
+        <div class="container">
+          <div class="process-heading"><h2 id="processTitle">فرایند خلق اثر</h2></div>
+          <div class="process-steps">
+            <article class="process-step">
+              <div class="process-step-head">
+                <span class="process-number">۱</span>
+                <svg class="process-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M12 3v2m0 14v2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42M3 12h2m14 0h2M5.64 18.36l1.42-1.42m9.88-9.88 1.42-1.42" />
+                  <circle cx="12" cy="12" r="4" />
+                </svg>
+              </div>
+              <h3>ایده‌پردازی</h3>
+              <p>انتخاب موضوع، شناخت مخاطب و مشخص‌کردن هدف هر اثر.</p>
+            </article>
+            <article class="process-step">
+              <div class="process-step-head">
+                <span class="process-number">۲</span>
+                <svg class="process-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" />
+                </svg>
+              </div>
+              <h3>پرامپت‌نویسی</h3>
+              <p>مهندسی پرامپت دقیق برای ساخت تصویری هماهنگ با ایده.</p>
+            </article>
+            <article class="process-step">
+              <div class="process-step-head">
+                <span class="process-number">۳</span>
+                <svg class="process-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="3" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <path d="m21 15-5-5L5 21" />
+                </svg>
+              </div>
+              <h3>خروجی نهایی</h3>
+              <p>ویرایش و بهینه‌سازی تصویر تا رسیدن به نتیجه‌ای آماده انتشار.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="atiyeh-footer" style="background: var(--paper)">
+
+  <div class="atiyeh-footer__wave">
+    <svg
+      viewBox="0 0 1440 220"
+      preserveAspectRatio="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <!-- گوشه کرم‌رنگ سمت راست -->
+      <path
+        d="
+          M 1050 160
+          C 1190 125, 1320 55, 1440 5
+          L 1440 220
+          C 1300 218, 1170 195, 1050 160
+          Z
+        "
+        fill="#EEDFCB"
+      />
+
+      <!-- موج اصلی سبزآبی -->
+      <path
+        d="
+          M 0 68
+          C 120 112, 250 138, 390 133
+          C 520 128, 590 96, 740 96
+          C 880 96, 970 125, 1100 157
+          C 1230 189, 1345 206, 1440 205
+          L 1440 220
+          L 0 220
+          Z
+        "
+        fill="#104651"
+      />
+    </svg>
+  </div>
+
+
+</div>
+
       <section id="toolkit" class="toolkit reveal">
         <div class="container">
           <div class="section-head">
@@ -6461,8 +6533,8 @@
         mobileMenu.classList.toggle("is-open", open);
         mobileToggle.setAttribute("aria-expanded", String(open));
         mobileToggle.setAttribute("aria-label", open ? "بستن منو" : "باز کردن منو");
-        menuIcon.hidden = open;
-        closeIcon.hidden = !open;
+        menuIcon.toggleAttribute("hidden", open);
+        closeIcon.toggleAttribute("hidden", !open);
       }
 
       mobileToggle.addEventListener("click", function () {
